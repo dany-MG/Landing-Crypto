@@ -101,6 +101,17 @@ const navLinks = [
       }
     </ul>
   </nav>
+
+  <!-- Indicador sutil de progreso de lectura impulsado por GSAP ScrollTrigger -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden"
+  >
+    <div
+      data-scroll-progress
+      class="h-full w-full origin-left scale-x-0 bg-cobalt-text/80 will-change-transform"
+    ></div>
+  </div>
 </header>
 
 <script>

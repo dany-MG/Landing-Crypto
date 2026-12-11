@@ -75,34 +75,27 @@
 /* Subtle calibrated background grid (lightweight CSS gradient, zero blur cost) */
 .bg-telemetry-grid {
   background-image:
-    radial-gradient(60rem 36rem at 78% 12%, rgba(43, 130, 255, 0.12), transparent 65%),
+    radial-gradient(60rem 36rem at 78% 12%, rgba(29, 108, 224, 0.13), transparent 65%),
     linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
   background-size: auto, 64px 64px, 64px 64px;
 }
 
-/* Single orchestrated hero entrance (GPU-only transform + opacity) */
-@keyframes hero-enter {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
+/* Blinking caret for GSAP typewriter headline */
+@keyframes caret-blink {
+  0%,
+  45% {
     opacity: 1;
-    transform: translateY(0);
+  }
+  50%,
+  100% {
+    opacity: 0;
   }
 }
 
-.hero-reveal {
-  animation: hero-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero-reveal-delay-1 {
-  animation-delay: 80ms;
-}
-
-.hero-reveal-delay-2 {
-  animation-delay: 160ms;
+.typing-caret-active {
+  opacity: 1;
+  animation: caret-blink 0.9s steps(1, end) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -110,11 +103,8 @@
     scroll-behavior: auto;
   }
 
-  .hero-reveal,
-  .hero-reveal-delay-1,
-  .hero-reveal-delay-2 {
+  .typing-caret-active {
     animation: none;
-    opacity: 1;
-    transform: none;
+    opacity: 0;
   }
 }

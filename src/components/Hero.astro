@@ -1,32 +1,56 @@
 ---
 import { Image } from 'astro:assets';
 import profilePic from '../assets/foto_dani.webp';
+
+const fullName = 'Daniel Alejandro Manrique Godinez';
 ---
 
 <section id="inicio" class="mx-auto max-w-6xl px-6 pt-12 pb-20 lg:pt-20 lg:pb-28">
   <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-    <!-- Columna izquierda: identidad y acciones principales -->
+    <!-- Columna izquierda: identidad, título con efecto escritura GSAP y acciones -->
     <div class="flex flex-col items-start text-left lg:col-span-7">
-      <div class="hero-reveal">
-        <p class="mb-4 font-mono text-sm font-medium text-cobalt-text">
-          &lt;dan/mg&gt;
-        </p>
+      <p
+        data-hero-handle
+        class="mb-4 font-mono text-sm font-medium text-cobalt-text"
+      >
+        &lt;dan/mg&gt;
+      </p>
 
-        <h1 class="text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]">
-          Daniel Alejandro Manrique Godinez
-        </h1>
-      </div>
+      <!-- H1 con altura reservada (0 CLS) + capa visual de escritura controlada por GSAP -->
+      <h1
+        aria-label={fullName}
+        class="relative w-full text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
+      >
+        <span class="sr-only">{fullName}</span>
+        <!-- Fantasma invisible que reserva la geometría exacta desde el primer frame -->
+        <span aria-hidden="true" class="invisible block select-none">
+          {fullName}
+        </span>
+        <!-- Capa visible animada por GSAP (muestra el nombre completo por defecto si no hay JS o hay reduced-motion) -->
+        <span aria-hidden="true" class="absolute inset-0 block">
+          <span data-hero-typewriter={fullName}>{fullName}</span><span
+            data-hero-caret
+            class="typing-caret ml-1 inline-block h-[0.88em] w-[3px] translate-y-[0.06em] rounded-full bg-cobalt-text align-baseline opacity-0"
+          ></span>
+        </span>
+      </h1>
 
-      <p class="hero-reveal hero-reveal-delay-1 mt-6 max-w-[54ch] text-base leading-relaxed text-ink-muted sm:text-lg">
+      <p
+        data-hero-stagger
+        class="mt-6 max-w-[54ch] text-base leading-relaxed text-ink-muted sm:text-lg"
+      >
         Estudiante de Ingeniería en Sistemas Computacionales en el IPN. Me apasionan la seguridad informática, la criptografía de clave pública y el análisis técnico del automovilismo.
       </p>
 
       <!-- Jerarquía clara: 1 acción primaria (CV) + 1 acción secundaria (llave .pem) -->
-      <div class="hero-reveal hero-reveal-delay-2 mt-9 flex flex-wrap items-center gap-3.5">
+      <div
+        data-hero-stagger
+        class="mt-9 flex flex-wrap items-center gap-3.5"
+      >
         <a
           href="/Manrique_Godínez_Daniel_Alejandro_CV.pdf"
           download
-          class="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-cobalt px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-cobalt-hover"
+          class="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-cobalt px-6 py-3 text-sm font-semibold text-white transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-cobalt-hover active:translate-y-0"
         >
           <svg
             aria-hidden="true"
@@ -48,7 +72,7 @@ import profilePic from '../assets/foto_dani.webp';
         <a
           href="/public_key.pem"
           download="public_key.pem"
-          class="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-line-strong bg-surface px-6 py-3 text-sm font-medium text-ink transition-colors duration-200 hover:border-cobalt-text/60 hover:bg-surface-raised"
+          class="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-line-strong bg-surface px-6 py-3 text-sm font-medium text-ink transition-[background-color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-cobalt-text/60 hover:bg-surface-raised active:translate-y-0"
         >
           <svg
             aria-hidden="true"
@@ -69,36 +93,70 @@ import profilePic from '../assets/foto_dani.webp';
       </div>
 
       <a
+        data-hero-stagger
         href="#criptografia"
-        class="hero-reveal hero-reveal-delay-2 mt-5 inline-flex min-h-[44px] items-center text-sm font-medium text-ink-muted underline decoration-line-strong underline-offset-4 transition-colors duration-200 hover:text-cobalt-text hover:decoration-cobalt-text"
+        class="mt-5 inline-flex min-h-[44px] items-center text-sm font-medium text-ink-muted underline decoration-line-strong underline-offset-4 transition-colors duration-200 hover:text-cobalt-text hover:decoration-cobalt-text"
       >
         Inspeccionar llave RSA y huella SHA-256
       </a>
     </div>
 
-    <!-- Columna derecha: retrato editorial monocromático mirando hacia el texto -->
-    <div class="hero-reveal hero-reveal-delay-1 lg:col-span-5">
+    <!-- Columna derecha: retrato editorial de estudio con recorte encuadrado y profundidad por planos -->
+    <div data-hero-portrait-card class="lg:col-span-5">
       <div
-        class="relative mx-auto aspect-[4/4.2] w-full max-w-sm overflow-hidden rounded-2xl border border-line bg-surface lg:mx-0 lg:ml-auto lg:max-w-none"
+        data-portrait-stage
+        class="portrait-stage relative mx-auto aspect-[4/4.3] w-full max-w-[400px] overflow-hidden rounded-3xl border border-line-strong/80 bg-surface shadow-[0_24px_64px_rgba(0,0,0,0.55)] lg:mx-0 lg:ml-auto lg:max-w-none"
       >
-        <!-- Iluminación direccional sutil alineada con el azul del logotipo -->
+        <!-- Plano 1: retícula técnica sutil de fondo -->
         <div
           aria-hidden="true"
-          class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_55%_32%,rgba(29,108,224,0.22),transparent_68%)]"
+          class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(148,163,184,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.06)_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_at_50%_45%,black_45%,transparent_85%)]"
         ></div>
 
-        <Image
-          src={profilePic}
-          alt="Retrato de Daniel Alejandro Manrique Godinez"
-          class="relative z-10 h-full w-full object-contain object-bottom px-2 pt-6"
-          loading="eager"
-          fetchpriority="high"
-        />
-
-        <!-- Remate inferior limpio que integra el recorte con el marco -->
+        <!-- Plano 2: luz de estudio cobalto detrás de la silueta (animada con GSAP) -->
         <div
           aria-hidden="true"
-          class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-16 bg-gradient-to-t from-surface via-surface/60 to-transparent"
+          data-portrait-glow
+          class="pointer-events-none absolute -inset-6 will-change-transform bg-[radial-gradient(circle_at_52%_42%,rgba(29,108,224,0.34),rgba(29,108,224,0.10)_42%,transparent_72%)]"
+        ></div>
+
+        <!-- Plano 3: anillo geométrico sutil detrás de la silueta -->
+        <div
+          aria-hidden="true"
+          data-portrait-ring
+          class="pointer-events-none absolute top-[14%] left-1/2 h-[72%] w-[72%] -translate-x-1/2 rounded-full border border-cobalt-text/20 will-change-transform"
+        ></div>
+
+        <!-- Marcas técnicas en esquinas (encuadre de visor / estudio) -->
+        <span aria-hidden="true" class="pointer-events-none absolute top-4 left-4 h-3.5 w-3.5 border-t border-l border-cobalt-text/45"></span>
+        <span aria-hidden="true" class="pointer-events-none absolute top-4 right-4 h-3.5 w-3.5 border-t border-r border-cobalt-text/45"></span>
+        <span aria-hidden="true" class="pointer-events-none absolute bottom-4 left-4 z-30 h-3.5 w-3.5 border-b border-l border-cobalt-text/45"></span>
+        <span aria-hidden="true" class="pointer-events-none absolute right-4 bottom-4 z-30 h-3.5 w-3.5 border-b border-r border-cobalt-text/45"></span>
+
+        <!-- Plano 4: retrato recortado escalado con object-cover y sangrado inferior seguro para parallax -->
+        <div
+          data-portrait-subject
+          class="relative z-10 h-[104%] w-full will-change-transform"
+        >
+          <Image
+            src={profilePic}
+            alt="Retrato de Daniel Alejandro Manrique Godinez"
+            class="h-full w-full object-cover object-bottom drop-shadow-[0_14px_28px_rgba(0,0,0,0.65)]"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+
+        <!-- Fundido inferior suave para integrar la base del retrato con el marco -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-surface via-surface/70 to-transparent"
+        ></div>
+
+        <!-- Borde interior superior de luz (efecto cristal sutil de estudio) -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 z-20 rounded-3xl ring-1 ring-inset ring-white/8"
         ></div>
       </div>
     </div>

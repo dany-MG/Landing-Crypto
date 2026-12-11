@@ -18,7 +18,7 @@ const studies = [
 <section id="about" class="border-t border-line py-20 lg:py-24">
   <div class="mx-auto max-w-6xl px-6">
     <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-      <div class="lg:col-span-4">
+      <div data-reveal class="lg:col-span-4">
         <h2 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
           Formación académica
         </h2>
@@ -28,10 +28,10 @@ const studies = [
       </div>
 
       <div class="lg:col-span-8">
-        <ol class="divide-y divide-line border-t border-b border-line">
+        <ol data-reveal-group class="divide-y divide-line border-t border-b border-line">
           {
             studies.map((item) => (
-              <li class="py-7 first:pt-6 last:pb-6">
+              <li data-reveal-item class="py-7 first:pt-6 last:pb-6">
                 <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
                   <h3 class="text-xl font-semibold text-ink">{item.degree}</h3>
                   <span class="shrink-0 text-sm font-medium text-cobalt-text">

@@ -46,5 +46,15 @@ const {
     <main id="contenido" class="relative z-10">
       <slot />
     </main>
+
+    <script>
+      import { initPortfolioAnimations } from '../scripts/animations';
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initPortfolioAnimations, { once: true });
+      } else {
+        initPortfolioAnimations();
+      }
+    </script>
   </body>
 </html>

@@ -7,7 +7,7 @@ import bubusImg from '../assets/bubus.webp';
 
 <section id="hobbies" class="border-t border-line py-20 lg:py-24">
   <div class="mx-auto max-w-6xl px-6">
-    <div class="max-w-2xl">
+    <div data-reveal class="max-w-2xl">
       <h2 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
         Mis hobbies
       </h2>
@@ -17,16 +17,18 @@ import bubusImg from '../assets/bubus.webp';
     </div>
 
     <!-- Retícula editorial asimétrica (2 + 1) adaptada a cada fotografía -->
-    <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <div data-reveal-group class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
       <!-- Motorsports (destacado panorámico) -->
-      <article class="group overflow-hidden rounded-2xl border border-line bg-surface lg:col-span-7">
+      <article data-reveal-item class="group overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-300 hover:border-line-strong lg:col-span-7">
         <div class="aspect-[16/10] w-full overflow-hidden bg-surface-inset">
-          <Image
-            src={aoRacingImg}
-            alt="Autos de competición Porsche 911 GT3 R #77 y prototipo LMP2 #99 de AO Racing"
-            class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
-            loading="lazy"
-          />
+          <div data-parallax-img class="h-full w-full will-change-transform">
+            <Image
+              src={aoRacingImg}
+              alt="Autos de competición Porsche 911 GT3 R #77 y prototipo LMP2 #99 de AO Racing"
+              class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+              loading="lazy"
+            />
+          </div>
         </div>
         <div class="p-6 sm:p-7">
           <h3 class="text-xl font-semibold text-ink">Motorsports</h3>
@@ -37,14 +39,16 @@ import bubusImg from '../assets/bubus.webp';
       </article>
 
       <!-- Sim Racing -->
-      <article class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface lg:col-span-5">
+      <article data-reveal-item class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-300 hover:border-line-strong lg:col-span-5">
         <div class="aspect-[16/10] w-full overflow-hidden bg-surface-inset lg:aspect-[4/3]">
-          <Image
-            src={simRacingImg}
-            alt="Simulador de carreras con tres monitores y vista de cabina en pista"
-            class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
-            loading="lazy"
-          />
+          <div data-parallax-img class="h-full w-full will-change-transform">
+            <Image
+              src={simRacingImg}
+              alt="Simulador de carreras con tres monitores y vista de cabina en pista"
+              class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+              loading="lazy"
+            />
+          </div>
         </div>
         <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
           <div>
@@ -57,15 +61,17 @@ import bubusImg from '../assets/bubus.webp';
       </article>
 
       <!-- Mis perritos (formato horizontal completo para respetar encuadre 4:3) -->
-      <article class="group overflow-hidden rounded-2xl border border-line bg-surface lg:col-span-12">
+      <article data-reveal-item class="group overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-300 hover:border-line-strong lg:col-span-12">
         <div class="grid grid-cols-1 md:grid-cols-12">
           <div class="aspect-[4/3] w-full overflow-hidden bg-surface-inset md:col-span-5 md:aspect-auto md:min-h-[280px]">
-            <Image
-              src={bubusImg}
-              alt="Mis perritos Yogui y Bubu con abrigos de invierno"
-              class="h-full w-full object-cover object-center transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
-              loading="lazy"
-            />
+            <div data-parallax-img class="h-full w-full will-change-transform">
+              <Image
+                src={bubusImg}
+                alt="Mis perritos Yogui y Bubu con abrigos de invierno"
+                class="h-full w-full object-cover object-center transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+            </div>
           </div>
           <div class="flex flex-col justify-center p-6 sm:p-8 md:col-span-7">
             <h3 class="text-xl font-semibold text-ink">Mis perritos: Yogui y Bubu</h3>
