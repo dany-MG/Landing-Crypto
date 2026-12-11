@@ -1,23 +1,120 @@
 @import "tailwindcss";
-/* src/styles/global.css */
 
-/* 1. Importamos la fuente Nunito en sus distintos grosores */
-@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+@theme {
+  /* Semantic Color Tokens — grounded in <dan/mg> cobalt & OLED carbon */
+  --color-canvas: #07090e;
+  --color-surface: #0d111a;
+  --color-surface-raised: #131a27;
+  --color-surface-inset: #090d14;
+  --color-ink: #f1f5f9;
+  --color-ink-muted: #94a3b8;
+  --color-ink-subtle: #7c8da6;
+  --color-cobalt: #1d6ce0;
+  --color-cobalt-hover: #1659be;
+  --color-cobalt-text: #60a5fa;
+  --color-line: rgba(148, 163, 184, 0.16);
+  --color-line-strong: rgba(148, 163, 184, 0.3);
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+  /* Typography */
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
 
-/* 2. Le decimos a Tailwind que use Nunito por defecto en toda la página */
 @layer base {
   html {
-    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Offset anchor scrolling so sticky header never obscures target or focus */
+  section[id],
+  footer[id] {
+    scroll-margin-top: 6rem;
+  }
+
+  /* Accessible visible keyboard focus across all interactive controls */
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--color-cobalt-text);
+    outline-offset: 3px;
+    border-radius: 0.375rem;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
   }
 }
 
-/* Aquí mantienes la animación del brillo que habíamos creado antes */
-@keyframes shimmer {
-  100% {
-    transform: translateX(100%);
+/* Subtle calibrated background grid (lightweight CSS gradient, zero blur cost) */
+.bg-telemetry-grid {
+  background-image:
+    radial-gradient(60rem 36rem at 78% 12%, rgba(43, 130, 255, 0.12), transparent 65%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: auto, 64px 64px, 64px 64px;
+}
+
+/* Single orchestrated hero entrance (GPU-only transform + opacity) */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-reveal {
+  animation: hero-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-reveal-delay-1 {
+  animation-delay: 80ms;
+}
+
+.hero-reveal-delay-2 {
+  animation-delay: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-reveal,
+  .hero-reveal-delay-1,
+  .hero-reveal-delay-2 {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }

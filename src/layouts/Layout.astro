@@ -1,42 +1,50 @@
 ---
+import '../styles/global.css';
 import Menu from '../components/Menu.astro';
-import Hero from '../components/Hero.astro';
-import Education from '../components/Education.astro';
-import Contact from '../components/Contact.astro';
-import Hobbies from '../components/Hobbies.astro';
-import Cryptography from '../components/Cryptography.astro';
 import logo from '../assets/logo_danmg_sf.webp';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = '<dan/mg> | Daniel Alejandro Manrique Godinez',
+  description = 'Portafolio personal de Daniel Alejandro Manrique Godinez: Ingeniería en Sistemas Computacionales (IPN), criptografía RSA, llave pública descargable y motorsport.',
+} = Astro.props;
 ---
 
+<!doctype html>
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    
-    <!-- Usamos logo.src y cambiamos el tipo a image/webp -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#07090e" />
+
     <link rel="icon" type="image/webp" href={logo.src} />
-    
-    <title>&lt;dan/mg&gt; | Portafolio</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <title>{title}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="bg-[#030305] min-h-screen relative overflow-x-hidden font-sans text-gray-200 selection:bg-cyan-500 selection:text-white">
-    
+  <body class="bg-canvas bg-telemetry-grid text-ink selection:bg-cobalt selection:text-white">
+    <!-- Enlace de salto para navegación con teclado -->
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-cobalt focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg"
+    >
+      Saltar al contenido principal
+    </a>
+
     <Menu />
 
-    <!-- Luces Neón de Fondo Globales -->
-    <div class="absolute top-[-10%] left-[-10%] w-[40rem] h-[40rem] bg-cyan-600 rounded-full mix-blend-screen filter blur-[120px] opacity-20 pointer-events-none fixed"></div>
-    <div class="absolute bottom-[-20%] right-[-10%] w-[50rem] h-[50rem] bg-purple-700 rounded-full mix-blend-screen filter blur-[150px] opacity-20 pointer-events-none fixed"></div>
-
-    <main class="flex flex-col gap-12 pb-24">
-        <Hero />
-        <Education />
-        <Hobbies />
-        <Cryptography />
-        <Contact />
+    <main id="contenido" class="relative z-10">
+      <slot />
     </main>
-
   </body>
 </html>

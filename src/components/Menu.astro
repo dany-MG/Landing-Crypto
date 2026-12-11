@@ -1,38 +1,140 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo_danmg_sf.webp';
+
+const navLinks = [
+  { href: '#about', label: 'Formación' },
+  { href: '#hobbies', label: 'Hobbies' },
+  { href: '#criptografia', label: 'Criptografía' },
+  { href: '#contact', label: 'Contacto' },
+];
 ---
 
-<header class="fixed top-6 left-0 w-full flex items-center px-8 z-50">
-    
-    <!-- 1. Logo independiente a la izquierda -->
-    <a href="/" class="hover:scale-105 transition-transform duration-300 relative z-20 flex-shrink-0">
-        <Image src={logo} alt="Logo de Danmg" class="h-14 w-auto object-contain drop-shadow-[0_0_12px_rgba(0,123,255,0.8)]" />
+<header class="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur-md">
+  <div class="mx-auto flex h-18 max-w-6xl items-center justify-between px-6">
+    <a
+      href="#inicio"
+      aria-label="Inicio — dan/mg"
+      class="inline-flex min-h-[44px] items-center rounded-md transition-opacity duration-200 hover:opacity-85"
+    >
+      <Image
+        src={logo}
+        alt="Logo dan/mg"
+        class="h-10 w-auto object-contain"
+        loading="eager"
+      />
     </a>
 
-    <!-- 2. Contenedor invisible estrictamente para centrar -->
-    <div class="absolute left-1/2 -translate-x-1/2 w-max">
-        
-        <!-- 3. Navegación visual (Ahora solo usa "relative" y abraza el texto) -->
-        <nav class="relative bg-[#0a0a10]/60 backdrop-blur-xl border border-cyan-500/30 shadow-[0_0_20px_rgba(0,150,255,0.15)] rounded-full px-10 py-3 flex items-center justify-center overflow-hidden group">
-            
-            <!-- Brillo dinámico de fondo -->
-            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/10 to-transparent -translate-x-full group-hover:animate-[shimmer_2s_infinite] pointer-events-none"></div>
+    <!-- Navegación desktop -->
+    <nav aria-label="Navegación principal" class="hidden md:block">
+      <ul class="flex items-center gap-2 text-sm font-medium text-ink-muted">
+        {
+          navLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="inline-flex min-h-[44px] items-center rounded-lg px-3.5 transition-colors duration-200 hover:bg-surface-raised hover:text-ink"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
 
-            <!-- Aseguramos que la lista no tenga márgenes extra (m-0 p-0) y justificamos al centro -->
-            <ul class="flex items-center justify-center gap-10 font-medium text-gray-400 relative z-10 text-sm tracking-wider m-0 p-0">
-                <li>
-                    <a href="/" class="hover:text-cyan-400 hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.9)] transition-all duration-300">Inicio</a>
-                </li>
-                <li>
-                    <a href="#about" class="hover:text-cyan-400 hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.9)] transition-all duration-300">Sobre mí</a>
-                </li>
-                <li>
-                    <a href="#contact" class="hover:text-cyan-400 hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.9)] transition-all duration-300">Redes</a>
-                </li>
-            </ul>
-        </nav>
-        
-    </div>
+    <!-- Botón de menú móvil -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      aria-label="Abrir menú de navegación"
+      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface text-ink transition-colors duration-200 hover:border-line-strong hover:bg-surface-raised md:hidden"
+    >
+      <svg
+        id="icon-menu-open"
+        aria-hidden="true"
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+      <svg
+        id="icon-menu-close"
+        aria-hidden="true"
+        class="hidden h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M6 6l12 12M18 6l-12 12" />
+      </svg>
+    </button>
+  </div>
 
+  <!-- Panel desplegable móvil -->
+  <nav
+    id="mobile-nav"
+    aria-label="Navegación móvil"
+    class="hidden border-t border-line bg-surface px-6 py-4 md:hidden"
+  >
+    <ul class="flex flex-col gap-1 text-base font-medium text-ink-muted">
+      {
+        navLinks.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              data-mobile-nav-link
+              class="flex min-h-[44px] items-center rounded-lg px-3 transition-colors duration-200 hover:bg-surface-raised hover:text-ink"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
 </header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  const iconOpen = document.getElementById('icon-menu-open');
+  const iconClose = document.getElementById('icon-menu-close');
+
+  if (toggleBtn && mobileNav && iconOpen && iconClose) {
+    const setOpen = (isOpen: boolean) => {
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      toggleBtn.setAttribute(
+        'aria-label',
+        isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'
+      );
+      mobileNav.classList.toggle('hidden', !isOpen);
+      iconOpen.classList.toggle('hidden', isOpen);
+      iconClose.classList.toggle('hidden', !isOpen);
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const currentlyOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setOpen(!currentlyOpen);
+    });
+
+    mobileNav.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggleBtn.focus();
+      }
+    });
+  }
+</script>
